@@ -1,0 +1,23 @@
+# Example SwarmAI plugin manifest entry for poster-studio.
+#
+# Merge the `plugins:` item below into your real manifest, which lives at:
+#   • Windows: %APPDATA%\swarmai\plugins.yaml
+#   • POSIX:   ~/.swarmai/plugins.yaml
+#
+# The loader accepts a Windows absolute path in `module` (see
+# @swarmai/plugin-loader manifest.ts "Shape 2"), so you can point straight at
+# the prebuilt runtime without copying the folder anywhere.
+
+version: 1
+plugins:
+  - module: "F:\\Published\\Pluggins\\swarmai-poster-studio\\dist\\index.js"
+    enabled: true
+    config:
+      outputDir: "F:\\SwarmAI\\posters"   # blank → <plugin>/output
+      browserPath: ""                       # blank → auto-detect Chrome/Edge/Chromium
+      headless: "new"                       # 'old' if running as a Windows service
+
+# Alternatively, drop (or symlink) this whole folder under a discovery root and
+# reference it by id instead of path:
+#   set SWARMAI_PLUGINS_DIR=F:\Published\Pluggins
+#   - module: "@swarmai/poster-studio"

@@ -1,0 +1,42 @@
+# SwarmAI plugin manifest — consumed by @swarmai/plugin-loader discovery.
+# `id` must match package.json#name; `entry` points at the loaded ESM module.
+id: "@swarmai/poster-studio"
+entry: dist/index.js
+version: 0.1.0
+kind: tool
+displayName: Poster Studio
+description: >-
+  Turns a content brief plus your own photos/logos into a finished promotional
+  poster PNG — the neon-dark event/marketing look (gradient + chrome headline,
+  date strip, feature columns, icon grid, glass info cards, CTA band, footer).
+  Renders HTML/CSS through an already-installed Chrome/Edge (never downloads
+  one). The tool generates everything except photos and logos, which it
+  composites from operator-supplied paths or URLs.
+trustTier: community
+
+toolset: poster-studio
+tools:
+  - name: poster_create
+    summary: Build a poster from a structured content brief using the event-promo template (all blocks optional).
+  - name: poster_render_html
+    summary: Escape hatch — render a complete HTML/CSS document to PNG at any size (local images auto-inlined).
+  - name: poster_guide
+    summary: Returns the toolset system prompt + live capabilities (themes, sizes, icon names, content schema).
+
+# Optional per-plugin config (passed as the 2nd arg to the entry function):
+#   outputDir:   F:\SwarmAI\posters        # default PNG output folder
+#   browserPath: C:\...\chrome.exe         # force a specific browser binary
+#   headless:    new                       # 'new' (default) or 'old' (daemon-safe)
+config:
+  outputDir: ""
+  browserPath: ""
+  headless: "new"
+
+requirements:
+  # A Chromium-family browser must be present (Chrome / Edge / Chromium /
+  # Playwright's chromium). The engine reuses it — it never downloads one.
+  # On Windows, Edge is preinstalled, so this is usually already satisfied.
+  browser: "chrome | edge | chromium"
+
+# Surfaced to the agent (also returned by poster_guide).
+systemPromptFile: SYSTEM_PROMPT.md

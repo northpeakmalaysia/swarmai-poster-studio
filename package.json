@@ -1,0 +1,64 @@
+{
+  "name": "@swarmai/poster-studio",
+  "version": "0.1.0",
+  "description": "SwarmAI plugin: text + your photos/logos → a finished promotional poster PNG. Renders neon-dark, gradient-headline event/marketing posters (hero title, date strip, feature columns, icon grid, info cards, CTA band, footer) via headless-Chrome HTML/CSS. Bring the imagery; the tool composes background art, typography, glass cards, icons and CTA bars at any poster size.",
+  "type": "module",
+  "main": "dist/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/northpeakmalaysia/swarmai-poster-studio.git"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./system-prompt": "./dist/system-prompt.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "swarmai-package.yaml",
+    "SKILL.md",
+    "SYSTEM_PROMPT.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts src/system-prompt.ts --bundle --platform=node --format=esm --packages=external --outdir=dist",
+    "selftest": "node ./scripts/selftest.mjs"
+  },
+  "keywords": [
+    "swarmai",
+    "swarmai-plugin",
+    "poster",
+    "marketing",
+    "graphic-design",
+    "image-generation",
+    "html-to-png",
+    "flyer"
+  ],
+  "dependencies": {
+    "puppeteer-core": "^23.11.1",
+    "zod": "^3.25.76"
+  },
+  "//peerDependencies": "Inlined as type-only at build time (src imports plugin-sdk for TS types). Operators need only the runtime deps above.",
+  "peerDependencies": {
+    "@swarmai/plugin-sdk": ">=0.5.0"
+  },
+  "//devDependencies": "Building src/*.ts needs the SwarmAI monorepo workspace for the plugin-sdk types. The shipped dist/ runs with only the runtime deps.",
+  "devDependencies": {
+    "@swarmai/plugin-sdk": "file:D:/source/NorthPeak/Project/SwarmAI - CEO Agent/packages/plugin-sdk",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0"
+  },
+  "swarmai": {
+    "kind": "tool",
+    "toolset": "poster-studio",
+    "tools": [
+      "poster_create",
+      "poster_render_html",
+      "poster_guide"
+    ]
+  }
+}
